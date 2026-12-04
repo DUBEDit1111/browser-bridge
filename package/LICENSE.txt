@@ -1,0 +1,30 @@
+Browser Bridge - LICENCE
+Version 2.0, 2026-12-04
+
+Browser Bridge and Browser Bridge Instrument are free and open source.
+
+Copyright (C) 2026 DUBHANSOUND
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version. The full text is in AGPL-3.0.txt.
+
+In plain words: use it for anything, commercial music included, with no
+royalties. Copy it, share it, change it. If you give out a changed version,
+you must give out its source code under this same licence too.
+
+Source code: https://github.com/DUBEDit1111/browser-bridge
+
+This program is distributed WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
+
+Audio you capture is your responsibility: having this plugin gives you no
+rights in the music or sound of the app you record.
+
+Built with JUCE (AGPLv3) and the VST3 SDK (MIT); see THIRD-PARTY-NOTICES.txt.
+VST is a trademark of Steinberg Media Technologies GmbH. DUBHANSOUND is not
+affiliated with Steinberg.
+
+Questions: artist@dubhansound.com

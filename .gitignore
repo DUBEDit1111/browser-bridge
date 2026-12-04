@@ -1,0 +1,4 @@
+build/
+_backup*/
+*.user
+.vs/

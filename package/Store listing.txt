@@ -1,0 +1,17 @@
+TITLE: Browser Bridge
+
+SHORT DESCRIPTION: Put your browser's sound straight into Ableton Live. No virtual cable, no driver, works on ASIO.
+
+DESCRIPTION:
+- Captures one app's audio, your web browser by default, using the per-app capture built into Windows. Nothing else on your system is picked up.
+- Two plugins in one download. The effect plays the app on its own track and records takes that start on the bar line. The instrument keeps its own track silent and sends the audio to a "Record" output that any audio track can record with Live's normal record button.
+- Drift-corrected buffer: the app's clock and your interface's clock are kept in step, so long takes do not slip or click.
+- Follows the app: close and reopen the browser and it reconnects by itself.
+- Auto-finds the first open browser, or pick Chrome, Edge, Firefox, Opera, Brave, Vivaldi, Arc, Zen, Spotify, Discord, or all apps except Live.
+- Free and open source (AGPL v3). Full source: https://github.com/DUBEDit1111/browser-bridge
+- Signed with a code-signing certificate.
+- Only record audio you have the right to record.
+
+NEEDS: 64-bit Windows 10 (version 2004 or newer) or Windows 11. Any VST3 host; tested in Ableton Live 12. No Visual C++ install needed.
+
+PRICE: Free ($0+, pay what you want). Gumroad asks for an email to send the download.
