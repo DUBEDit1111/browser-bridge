@@ -67,6 +67,6 @@ taken down; it must not come back). Backup of the old source: `_backup-2026-10-1
 
 ## Licence
 Free and open source. Copyright (C) 2026 DUBHANSOUND.
-The VST3 plugin code is under the GNU Affero General Public License v3 or later (see `LICENSE.md`),
+The VST3 plugin code is under the GNU Affero General Public License v3 or later (see `LICENSE`),
 because it is built on JUCE under the AGPLv3. Signed release builds are free on
 [dubhan.gumroad.com](https://dubhan.gumroad.com/).
