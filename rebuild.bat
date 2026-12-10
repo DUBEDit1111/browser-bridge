@@ -5,11 +5,13 @@ cd /d "%~dp0"
 set CMAKE="C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe"
 if not exist build %CMAKE% -S . -B build -G "Visual Studio 17 2022" -A x64
 echo Building Browser Bridge...
-%CMAKE% --build build --config Release --target BridgeEngineTests BridgeRecorderTest BridgeLoopbackTest BrowserBridge_VST3 BrowserBridgeInstrument_VST3
+%CMAKE% --build build --config Release --target BridgeEngineTests BridgeRecorderTest BridgeProcessorTest BridgeLoopbackTest BrowserBridge_VST3 BrowserBridgeInstrument_VST3
 if errorlevel 1 goto fail
 build\Release\BridgeEngineTests.exe
 if errorlevel 1 goto fail
 build\BridgeRecorderTest_artefacts\Release\BridgeRecorderTest.exe
+if errorlevel 1 goto fail
+build\BridgeProcessorTest_artefacts\Release\BridgeProcessorTest.exe
 if errorlevel 1 goto fail
 build\Release\BridgeLoopbackTest.exe
 if errorlevel 1 goto fail

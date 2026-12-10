@@ -88,6 +88,11 @@ public:
     void setTargetLatency (double seconds) noexcept
     {
         target = std::max (64.0, seconds * fs);
+        // A much bigger buffer (Buffer knob turned up, usually to stop crackles) would take over a
+        // minute to build at the 0.3 % slew limit. Re-prime instead: a short fade-out, a gap while
+        // the new buffer fills, then the 5 ms fade-in. Small increases still slew silently.
+        if (primed && target > fillSmoothed + rebuildThreshold * fs)
+            primed = false;
     }
 
     void reset() noexcept
@@ -110,7 +115,7 @@ public:
             if (! primed)
             {
                 const auto avail = (double) ring.available();
-                if (avail > target * 3.0)
+                if (avail > std::min (target * 3.0, resyncCeiling (ring)))
                     ring.advance ((uint64_t) (avail - target)); // stale backlog: jump to target
 
                 if ((double) ring.available() >= target + guard)
@@ -186,7 +191,7 @@ private:
         const auto fill = (double) ring.available() - frac;
 
         // Far off target (capture hiccup, host stall): resync instead of slewing for minutes.
-        if (fill > target * 3.0 + 4096.0)
+        if (fill > std::min (target * 3.0 + 4096.0, resyncCeiling (ring)))
         {
             ring.advance ((uint64_t) (fill - target));
             fillSmoothed = target;
@@ -207,11 +212,20 @@ private:
         ratio = 1.0 + std::clamp (kp * err + integrator, -maxCorrection, maxCorrection);
     }
 
+    // A full ring cannot hold more than its capacity, so a resync level above it never fires
+    // (at 192 kHz with a 250 ms buffer 3 x target is bigger than the ring). Keep it inside,
+    // and always above the target itself.
+    double resyncCeiling (const StereoRing& ring) const noexcept
+    {
+        return std::max (target + 2048.0, (double) ring.capacityFrames() - 4096.0);
+    }
+
     float fadeStep() const noexcept { return (float) (1.0 / (0.005 * fs)); } // 5 ms fade-in
 
     static constexpr double kp = 0.2;   // 1 /s
     static constexpr double ki = 0.01;  // 1 /s^2
     static constexpr double guard = 4.0;  // frames the interpolator needs
+    static constexpr double rebuildThreshold = 0.020; // s: bigger target jumps re-prime instead of slewing
     static constexpr float tailDecay = 0.995f;
 
     double fs = 48000.0, target = 2048.0;

@@ -1,4 +1,4 @@
-Browser Bridge v1.0
+Browser Bridge v1.1
 ===================
 
 WHAT IT IS

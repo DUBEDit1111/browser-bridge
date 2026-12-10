@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path.home() / "CODESIGN"))
 import sign  # noqa: E402  (Authenticode signing with the USB token)
 
-VERSION = "1.0"
+VERSION = "1.1"
 PRODUCT = "Browser Bridge"
 ROOT = Path(__file__).resolve().parent.parent
 PKG = ROOT / "package"

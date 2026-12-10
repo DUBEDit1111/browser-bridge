@@ -99,12 +99,14 @@ void BrowserBridgeProcessor::prepareToPlay (double sampleRate, int samplesPerBlo
 
     recorder.setSampleRate (sampleRate);
     const bool rateChanged = hostRate.exchange (sampleRate) != sampleRate;
+    released.store (false);
     reconnect (rateChanged);
 }
 
 void BrowserBridgeProcessor::releaseResources()
 {
     const std::lock_guard<std::mutex> lock (connectLock);
+    released.store (true); // the timer must not start capture again until prepareToPlay
     capture.stop();
     connectedPid = 0;
     connectedIndex = -1;
@@ -143,7 +145,7 @@ void BrowserBridgeProcessor::reconnect (bool force)
 {
     const std::lock_guard<std::mutex> lock (connectLock);
     const auto rate = hostRate.load();
-    if (rate <= 0.0)
+    if (rate <= 0.0 || released.load())
         return;
 
     uint32_t pid = 0;

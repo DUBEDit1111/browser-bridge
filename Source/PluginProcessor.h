@@ -66,6 +66,7 @@ public:
         long error;
     };
     [[nodiscard]] Status getStatus();
+    void serviceForTest() { reconnect (false); } // what the 1 s timer tick does
 
     juce::AudioProcessorValueTreeState apvts;
     TakeRecorder recorder;
@@ -90,6 +91,7 @@ private:
     std::atomic<int> sourceIndex { 0 };
     std::atomic<double> hostRate { 0.0 };
     std::atomic<bool> drainRequested { false };
+    std::atomic<bool> released { true }; // between releaseResources and prepareToPlay: no capture
     juce::String connectedExe;
     uint32_t connectedPid = 0;
     int connectedIndex = -1;

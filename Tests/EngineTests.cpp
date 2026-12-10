@@ -149,6 +149,77 @@ int main()
                (double) ring.droppedFrames.load());
     }
 
+    // Audit 2026-12-06 regressions. Producer and consumer at the same rate, 256-frame blocks.
+    struct Loop
+    {
+        double fs;
+        StereoRing ring;
+        DriftResampler rs;
+        std::vector<float> in, ol, orr;
+        Loop (double rate, double latencySec) : fs (rate)
+        {
+            ring.allocate (1 << 17);
+            rs.prepare (fs, latencySec);
+            in.assign (4096, 0.1f);
+            ol.resize (256);
+            orr.resize (256);
+        }
+        void produce (int n)
+        {
+            for (; n > 0; n -= 4096)
+                ring.write (in.data(), in.data(), n < 4096 ? n : 4096);
+        }
+        void run (double seconds)
+        {
+            for (int b = 0, blocks = (int) (seconds * fs / 256); b < blocks; ++b)
+            {
+                produce (256);
+                rs.process (ring, ol.data(), orr.data(), 256);
+            }
+        }
+        double latencyMs() const { return (double) ring.available() / fs * 1000.0; }
+    };
+
+    std::printf ("\n-- 192 kHz, 250 ms buffer, 1 s host stall (ring overflows) --\n");
+    {
+        Loop s (192000.0, 0.250);
+        s.run (2.0);
+        s.produce (192000);
+        s.run (1.0);
+        check (s.latencyMs() < 300.0, "latency back near 250 ms within 1 s (ms)", s.latencyMs(), 300.0);
+        check (s.rs.resyncs >= 1, "the overflow is resynced", (double) s.rs.resyncs);
+    }
+
+    std::printf ("\n-- 192 kHz, 250 ms buffer, stale backlog before the host starts --\n");
+    {
+        Loop s (192000.0, 0.250);
+        s.produce (192000); // ring fills to capacity before the first block
+        s.run (0.5);
+        check (s.latencyMs() < 300.0, "starts near 250 ms, not at a full ring (ms)", s.latencyMs(), 300.0);
+    }
+
+    std::printf ("\n-- Buffer knob raised 10 -> 250 ms while playing --\n");
+    {
+        Loop s (48000.0, 0.010);
+        s.run (3.0);
+        s.rs.setTargetLatency (0.250);
+        s.run (1.0);
+        check (s.rs.fillSeconds() > 0.240, "250 ms buffer in place within 1 s (s)", s.rs.fillSeconds(), 0.240);
+        s.run (2.0);
+        check (s.rs.isPrimed() && s.latencyMs() > 240.0 && s.latencyMs() < 260.0, "then plays steadily at 250 ms (ms)",
+               s.latencyMs());
+    }
+
+    std::printf ("\n-- Small Buffer change still slews, no gap --\n");
+    {
+        Loop s (48000.0, 0.040);
+        s.run (3.0);
+        const auto before = s.rs.underruns;
+        s.rs.setTargetLatency (0.050);
+        s.run (0.5);
+        check (s.rs.isPrimed() && s.rs.underruns == before, "40 -> 50 ms does not re-prime", (double) (s.rs.underruns - before));
+    }
+
     std::printf (failures == 0 ? "\nALL ENGINE TESTS PASS\n" : "\n%d ENGINE TEST(S) FAILED\n", failures);
     return failures == 0 ? 0 : 1;
 }

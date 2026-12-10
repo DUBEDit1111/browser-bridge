@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(BrowserBridge VERSION 1.0.0 LANGUAGES C CXX)
+project(BrowserBridge VERSION 1.1.0 LANGUAGES C CXX)
 
 # Static C++ runtime: a bought plugin must not need the VC++ redistributable
 # (must be set before any target, JUCE included).
@@ -93,6 +93,16 @@ target_compile_definitions(BridgeRecorderTest PRIVATE JUCE_STANDALONE_APPLICATIO
 target_link_libraries(BridgeRecorderTest PRIVATE BrowserBridge juce::juce_audio_utils juce::juce_recommended_config_flags)
 if(MSVC)
     target_compile_options(BridgeRecorderTest PRIVATE /permissive- /utf-8 /MP)
+endif()
+
+# Processor oracle: capture lifecycle follows prepareToPlay / releaseResources.
+juce_add_console_app(BridgeProcessorTest PRODUCT_NAME "BridgeProcessorTest")
+juce_generate_juce_header(BridgeProcessorTest)
+target_sources(BridgeProcessorTest PRIVATE Tests/ProcessorTest.cpp)
+target_compile_definitions(BridgeProcessorTest PRIVATE JUCE_STANDALONE_APPLICATION=0)
+target_link_libraries(BridgeProcessorTest PRIVATE BrowserBridge juce::juce_audio_utils juce::juce_recommended_config_flags)
+if(MSVC)
+    target_compile_options(BridgeProcessorTest PRIVATE /permissive- /utf-8 /MP)
 endif()
 
 # End-to-end proof: capture a real process's audio through Windows process loopback.
