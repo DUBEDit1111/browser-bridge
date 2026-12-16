@@ -1,6 +1,6 @@
 THIRD-PARTY NOTICES
 
-Browser Bridge and Browser Bridge Instrument include the following third-party
+Browser Bridge includes the following third-party
 software. The full licence texts follow the list.
 
 - JUCE (https://juce.com), used under the JUCE licence.

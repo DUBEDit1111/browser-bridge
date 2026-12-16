@@ -1,7 +1,7 @@
 Browser Bridge - LICENCE
 Version 2.0, 2026-12-04
 
-Browser Bridge and Browser Bridge Instrument are free and open source.
+Browser Bridge is free and open source.
 
 Copyright (C) 2026 DUBHANSOUND
 

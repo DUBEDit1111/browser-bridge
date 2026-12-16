@@ -32,6 +32,9 @@ works while Live runs on ASIO.
    Checked in Live on 2026-09-26: Main meter matched the record track exactly with the source on Sends Only.
 
 ## Browser Bridge Instrument (record from another track, no routing tricks)
+Not in the free download from v1.1 on (the effect's own take recorder covers recording); the source
+stays here and builds with the rest, for anyone who wants it.
+
 Same capture engine, built as an instrument with two outputs:
 - Main: silent, so the instrument's own track never plays the browser.
 - Record: the captured audio. Live switches this output on only while a track listens to it; while it

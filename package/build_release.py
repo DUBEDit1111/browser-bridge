@@ -33,7 +33,6 @@ OUT = Path.home() / "Desktop" / "DUBHANSOUND RELEASES" / f"{PRODUCT} v{VERSION}"
 
 PLUGINS = {  # bundle name -> build artefact folder
     "Browser Bridge.vst3": BUILD / "BrowserBridge_artefacts" / "Release" / "VST3" / "Browser Bridge.vst3",
-    "Browser Bridge Instrument.vst3": BUILD / "BrowserBridgeInstrument_artefacts" / "Release" / "VST3" / "Browser Bridge Instrument.vst3",
 }
 TEXTS = ["README.txt", "LICENSE.txt", "AGPL-3.0.txt", "THIRD-PARTY-NOTICES.txt"]
 OUTER = {"Store listing.txt": PKG / "Store listing.txt", "Panel.png": BUILD / "snap" / "ui-live.png"}

@@ -4,7 +4,7 @@ SHORT DESCRIPTION: Put your browser's sound straight into Ableton Live. No virtu
 
 DESCRIPTION:
 - Captures one app's audio, your web browser by default, using the per-app capture built into Windows. Nothing else on your system is picked up.
-- Two plugins in one download. The effect plays the app on its own track and records takes that start on the bar line. The instrument keeps its own track silent and sends the audio to a "Record" output that any audio track can record with Live's normal record button.
+- Plays the app on its own track, and its built-in recorder saves takes to a folder that start on the bar line. Drag them in, no resampling needed.
 - Drift-corrected buffer: the app's clock and your interface's clock are kept in step, so long takes do not slip or click.
 - Follows the app: close and reopen the browser and it reconnects by itself.
 - Auto-finds the first open browser, or pick Chrome, Edge, Firefox, Opera, Brave, Vivaldi, Arc, Zen, Spotify, Discord, or all apps except Live.
